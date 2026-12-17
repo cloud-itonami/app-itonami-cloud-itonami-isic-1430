@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KnitwearBatch } from './KnitwearBatch.js';
+import type { Isic1430ConceptNode } from './Isic1430ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,40 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ShipmentOrder {
+export namespace Isic1430CrosswalkEdge {
   export type PropertyKeys =
-    | 'actualDeliveryAt'
-    | 'batchId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'destinationRegion'
-    | 'dispatchedAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
-    | 'expectedDeliveryAt'
     | 'governanceStatus'
-    | 'shipmentId'
-    | 'shippingMethod'
-    | 'totalGarments'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly sourceBatch: $SingleLinkAccessor<KnitwearBatch>;
+    readonly sourceConcept: $SingleLinkAccessor<Isic1430ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActualDeliveryAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actualDeliveryAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BatchId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly batchId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -58,15 +58,9 @@ export namespace ShipmentOrder {
     /**
      *   property status: active
      *
-     *   display name: 'DestinationRegion'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly destinationRegion: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'DispatchedAt'
-     */
-    readonly dispatchedAt: $PropType['timestamp'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -82,33 +76,39 @@ export namespace ShipmentOrder {
     /**
      *   property status: active
      *
-     *   display name: 'ExpectedDeliveryAt'
-     */
-    readonly expectedDeliveryAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShipmentId'
+     *   display name: 'MappingRelation'
      */
-    readonly shipmentId: $PropType['string'];
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ShippingMethod'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly shippingMethod: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'TotalGarments'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly totalGarments: $PropType['integer'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetConceptCode'
+     */
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -124,35 +124,35 @@ export namespace ShipmentOrder {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ShipmentOrder, ShipmentOrder.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1430CrosswalkEdge, Isic1430CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShipmentOrder.Props = keyof ShipmentOrder.Props,
-  > = $Osdk.Instance<ShipmentOrder, OPTIONS, K>;
+    K extends keyof Isic1430CrosswalkEdge.Props = keyof Isic1430CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isic1430CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ShipmentOrder.Props = keyof ShipmentOrder.Props,
+    K extends keyof Isic1430CrosswalkEdge.Props = keyof Isic1430CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ShipmentOrder extends $ObjectTypeDefinition {
+export interface Isic1430CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ShipmentOrder';
-  primaryKeyApiName: 'shipmentId';
+  apiName: 'Isic1430CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ShipmentOrder.ObjectSet;
-    props: ShipmentOrder.Props;
-    linksType: ShipmentOrder.Links;
-    strictProps: ShipmentOrder.StrictProps;
-    requiredProps: 'shipmentId';
-    apiName: 'ShipmentOrder';
-    description: 'An outbound shipment coordination record for finished knitted garments, tracking dispatch and delivery.';
-    displayName: 'Outbound Shipment Order';
+    objectSet: Isic1430CrosswalkEdge.ObjectSet;
+    props: Isic1430CrosswalkEdge.Props;
+    linksType: Isic1430CrosswalkEdge.Links;
+    strictProps: Isic1430CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isic1430CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISIC-1430 concepts to external registries.';
+    displayName: 'ISIC-1430 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -160,30 +160,30 @@ export interface ShipmentOrder extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      sourceBatch: $ObjectMetadata.Link<KnitwearBatch, false>;
+      sourceConcept: $ObjectMetadata.Link<Isic1430ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'shipmentId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActualDeliveryAt'
+       *   display name: 'CanonicalTargetId'
        */
-      actualDeliveryAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BatchId'
+       *   display name: 'ConceptNodeId'
        */
-      batchId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -193,15 +193,9 @@ export interface ShipmentOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DestinationRegion'
+       *   display name: 'CrosswalkEdgeId'
        */
-      destinationRegion: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'DispatchedAt'
-       */
-      dispatchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -217,33 +211,39 @@ export interface ShipmentOrder extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'ExpectedDeliveryAt'
-       */
-      expectedDeliveryAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShipmentId'
+       *   display name: 'MappingRelation'
        */
-      shipmentId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ShippingMethod'
+       *   display name: 'OntologyVerificationState'
        */
-      shippingMethod: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'TotalGarments'
+       *   display name: 'RepositoryAnchorId'
        */
-      totalGarments: $PropertyDef<'integer', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetConceptCode'
+       */
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -257,21 +257,21 @@ export interface ShipmentOrder extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ShipmentOrder';
+    rid: 'ri.Isic1430CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'shipmentId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ShipmentOrder = {
+export const Isic1430CrosswalkEdge = {
   type: 'object',
-  apiName: 'ShipmentOrder',
+  apiName: 'Isic1430CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'shipmentId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ShipmentOrder',
+    rid: 'ri.Isic1430CrosswalkEdge',
   },
-} satisfies ShipmentOrder & { internalDoNotUseMetadata: { rid: string } } as ShipmentOrder;
+} satisfies Isic1430CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isic1430CrosswalkEdge;

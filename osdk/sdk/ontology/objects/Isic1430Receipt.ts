@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { KnitwearBatch } from './KnitwearBatch.js';
-import type { MaintenanceSchedule } from './MaintenanceSchedule.js';
+import type { Isic1430SchemeEntry } from './Isic1430SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,28 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace KnittingMachine {
+export namespace Isic1430Receipt {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'installDate'
-    | 'lastMaintenanceAt'
-    | 'machineId'
-    | 'machineType'
-    | 'manufacturer'
-    | 'needleCount'
-    | 'operationalStatus'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly maintenanceSchedules: MaintenanceSchedule.ObjectSet;
-    readonly producedBatches: KnitwearBatch.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Isic1430SchemeEntry>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -65,45 +70,39 @@ export namespace KnittingMachine {
     /**
      *   property status: active
      *
-     *   display name: 'InstallDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly installDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LastMaintenanceAt'
+     *   display name: 'ReceiptId'
      */
-    readonly lastMaintenanceAt: $PropType['timestamp'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'MachineId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly machineId: $PropType['string'];
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MachineType'
+     *   display name: 'RootCid'
      */
-    readonly machineType: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Manufacturer'
+     *   display name: 'SchemeEntryId'
      */
-    readonly manufacturer: $PropType['string'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'NeedleCount'
+     *   display name: 'StorageBackend'
      */
-    readonly needleCount: $PropType['integer'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'OperationalStatus'
-     */
-    readonly operationalStatus: $PropType['string'] | undefined;
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -116,38 +115,44 @@ export namespace KnittingMachine {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<KnittingMachine, KnittingMachine.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isic1430Receipt, Isic1430Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KnittingMachine.Props = keyof KnittingMachine.Props,
-  > = $Osdk.Instance<KnittingMachine, OPTIONS, K>;
+    K extends keyof Isic1430Receipt.Props = keyof Isic1430Receipt.Props,
+  > = $Osdk.Instance<Isic1430Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof KnittingMachine.Props = keyof KnittingMachine.Props,
+    K extends keyof Isic1430Receipt.Props = keyof Isic1430Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface KnittingMachine extends $ObjectTypeDefinition {
+export interface Isic1430Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'KnittingMachine';
-  primaryKeyApiName: 'machineId';
+  apiName: 'Isic1430Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: KnittingMachine.ObjectSet;
-    props: KnittingMachine.Props;
-    linksType: KnittingMachine.Links;
-    strictProps: KnittingMachine.StrictProps;
-    requiredProps: 'machineId';
-    apiName: 'KnittingMachine';
-    description: 'A circular- or flat-knitting machine line used in the manufacturing process, tracked for maintenance and operational status.';
-    displayName: 'Knitting Machine Line';
+    objectSet: Isic1430Receipt.ObjectSet;
+    props: Isic1430Receipt.Props;
+    linksType: Isic1430Receipt.Links;
+    strictProps: Isic1430Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isic1430Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISIC-1430.';
+    displayName: 'ISIC-1430 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -155,19 +160,24 @@ export interface KnittingMachine extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      maintenanceSchedules: $ObjectMetadata.Link<MaintenanceSchedule, true>;
-      producedBatches: $ObjectMetadata.Link<KnitwearBatch, true>;
+      schemeEntry: $ObjectMetadata.Link<Isic1430SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'machineId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -195,45 +205,39 @@ export interface KnittingMachine extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InstallDate'
+       *   display name: 'OntologyVerificationState'
        */
-      installDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LastMaintenanceAt'
+       *   display name: 'ReceiptId'
        */
-      lastMaintenanceAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MachineId'
+       *   display name: 'RepositoryAnchorId'
        */
-      machineId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MachineType'
+       *   display name: 'RootCid'
        */
-      machineType: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Manufacturer'
+       *   display name: 'SchemeEntryId'
        */
-      manufacturer: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'NeedleCount'
+       *   display name: 'StorageBackend'
        */
-      needleCount: $PropertyDef<'integer', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'OperationalStatus'
-       */
-      operationalStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,22 +250,28 @@ export interface KnittingMachine extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.KnittingMachine';
+    rid: 'ri.Isic1430Receipt';
     status: 'ACTIVE';
-    titleProperty: 'machineId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const KnittingMachine = {
+export const Isic1430Receipt = {
   type: 'object',
-  apiName: 'KnittingMachine',
+  apiName: 'Isic1430Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'machineId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.KnittingMachine',
+    rid: 'ri.Isic1430Receipt',
   },
-} satisfies KnittingMachine & { internalDoNotUseMetadata: { rid: string } } as KnittingMachine;
+} satisfies Isic1430Receipt & { internalDoNotUseMetadata: { rid: string } } as Isic1430Receipt;

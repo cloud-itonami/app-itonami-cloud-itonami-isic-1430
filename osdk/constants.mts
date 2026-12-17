@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isic-1430" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-143-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.knitwearmanufacturingops" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isic1430" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsic1430" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Knitwear Manufacturing Operations" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for ISIC 1430 knitted/crocheted apparel production coordination, covering knitting-line batches, equipment maintenance, quality defects, and shipment tracking with governor-gated proposals." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/knitwear-manufacturing-ops-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISIC-1430 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISIC-1430: cloud-itonami-isic-1430" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.SangyoKeizaiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isic1430ToRepositoryAnchor",
+    "fromObject": "Isic1430SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isic1430ToCanonicalParent",
+    "fromObject": "Isic1430SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isic-1430-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "KnitwearBatch": "batchId",
-  "KnittingMachine": "machineId",
-  "QualityDefect": "defectId",
-  "ShipmentOrder": "shipmentId",
-  "MaintenanceSchedule": "scheduleId",
-  "AuditLedgerEntry": "entryId"
+  "Isic1430SchemeEntry": "schemeEntryId",
+  "Isic1430ConceptNode": "conceptNodeId",
+  "Isic1430CrosswalkEdge": "crosswalkEdgeId",
+  "Isic1430Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "propose-knitting-batch": {
-    "objectType": "KnitwearBatch",
-    "primaryKey": "batchId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isic1430SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "schedule-machine-maintenance": {
-    "objectType": "MaintenanceSchedule",
-    "primaryKey": "scheduleId"
+  "register-concept-node": {
+    "objectType": "Isic1430ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "flag-quality-defect": {
-    "objectType": "QualityDefect",
-    "primaryKey": "defectId"
-  },
-  "dispatch-shipment": {
-    "objectType": "ShipmentOrder",
-    "primaryKey": "shipmentId"
-  },
-  "approve-governor-decision": {
-    "objectType": "AuditLedgerEntry",
-    "primaryKey": "entryId"
+  "record-crosswalk-edge": {
+    "objectType": "Isic1430CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
